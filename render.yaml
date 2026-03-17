@@ -1,0 +1,14 @@
+# Render Blueprint - deploy as a Web Service
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: release-notes-manager
+    runtime: node
+    region: oregon
+
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+
+    envVars:
+      - key: NODE_ENV
+        value: production

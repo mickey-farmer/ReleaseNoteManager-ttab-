@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Confluence Release Notes Manager - Manage release note lifecycle with AI, Jira, and LaunchNotes integration" />
+  <title>Confluence Release Notes Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f14;
+      --surface: #1a1a2e;
+      --border: #2a2a3e;
+      --text: #e8e8ed;
+      --muted: #8b8b9e;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0 0 2.5rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .links a:hover {
+      background: var(--border);
+      border-color: var(--accent);
+    }
+    .links a.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .links a.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 2rem 0 1rem;
+    }
+    ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.35rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    code, .code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Confluence Release Notes Manager</h1>
+    <p class="tagline">Manage the full lifecycle of Confluence release note pages — draft to published — with AI, Jira, and LaunchNotes.</p>
+
+    <div class="links">
+      <a class="primary" href="README.md">Full documentation</a>
+      <!-- Replace # with your repo URL, e.g. https://github.com/yourusername/ReleaseNotesManager -->
+      <a href="#">View on GitHub</a>
+    </div>
+
+    <h2>Features</h2>
+    <ul>
+      <li><strong>Workflow</strong> — Status boards (Draft, In Progress, Needs Action, Published, Discarded), drag-and-drop, bulk actions, stats</li>
+      <li><strong>AI</strong> — Generate release notes (Gemini, Claude, OpenAI), batch generation, style guide compliance</li>
+      <li><strong>Jira</strong> — Ticket linking, comments, @ mentions, fix versions, quick replies</li>
+      <li><strong>LaunchNotes</strong> — Create drafts and optional MCP integration</li>
+      <li><strong>UX</strong> — Themes, keyboard shortcuts, confetti on publish, multi-user ready with client-side credentials</li>
+    </ul>
+
+    <h2>Quick start</h2>
+    <div class="card">
+      <h3>Mac</h3>
+      <p>Double-click <code>Start.app.command</code> to install deps (if needed), start server and client, and open in the browser.</p>
+    </div>
+    <div class="card">
+      <h3>Manual</h3>
+      <p><code>npm run install:all</code> then <code>npm run dev</code>. Open <a href="http://localhost:3000" style="color: var(--accent);">http://localhost:3000</a>.</p>
+    </div>
+
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Node.js 18+</li>
+      <li>Confluence Cloud + API token (<a href="https://id.atlassian.com/manage-profile/security/api-tokens" style="color: var(--accent);">Atlassian</a>)</li>
+      <li>Optional: Jira, AI API key (Gemini/Claude/OpenAI), LaunchNotes</li>
+    </ul>
+
+    <footer>
+      Setup is done in the in-app Settings modal; credentials stay in your browser. MIT License.
+      <br />
+      <a href="README.md">Read the full README</a> for setup, usage, API, and troubleshooting.
+    </footer>
+  </div>
+</body>
+</html>
